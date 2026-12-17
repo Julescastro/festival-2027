@@ -73,7 +73,7 @@ body.locked main,body.locked #res,body.locked .who,body.locked header p{display:
 <body>
 <header class="band"><div class="in">
 <h1>¿A qué festival vamos en 2027?</h1>
-<p>Nueve festivales de rock, indie, punk y alternativo: Galicia, el norte de Portugal y Lisboa. Cada uno puntúa del 1 al 5 y abajo sale el que mejor nos encaja a todos.</p>
+<p>Doce festivales de rock, indie, punk y alternativo: Galicia, el norte de Portugal y Lisboa. Cada uno puntúa del 1 al 5 y abajo sale el que mejor nos encaja a todos.</p>
 <form class="who" id="whoForm">
 <label for="nm">Tu nombre</label>
 <input id="nm" name="nm" autocomplete="off" maxlength="24" placeholder="Escribe tu nombre">
@@ -92,7 +92,7 @@ body.locked main,body.locked #res,body.locked .who,body.locked header p{display:
 </div></section>
 
 <footer class="band"><div class="in">
-Carteles a 17 de diciembre de 2026: todos siguen anunciando nombres. Distancias aproximadas por carretera desde Vigo. Fuentes: La Ganzúa, Echoboomer, Time Out Porto, Sábado, esRadio, DOD Magazine, RouteNote, RFM.
+Carteles a 17 de diciembre de 2026: todos siguen anunciando nombres. Distancias aproximadas por carretera desde Vigo. Fuentes: La Ganzúa, Echoboomer, Time Out Porto, Sábado, esRadio, DOD Magazine, RouteNote, RFM, La Higuera.
 </div></footer>
 
 <script>
@@ -106,7 +106,10 @@ const F=[
 {id:"camino",u:"https://www.osondocamino.es",n:"O Son do Camiño",c:1,d:"17–19 junio",p:"Santiago",km:90,tag:"Mezcla: rock, pop y urbano",price:"Precio por confirmar",h:["Queens of the Stone Age","Robbie Williams","Siloé"],r:["Pignoise","Sanguijuelas del Guadiana","Walls","The Rapants","Morat","Nicky Jam","Becky G"],note:"Anunciado hoy. Mucho pop y urbano junto al rock."},
 {id:"alive",u:"https://nosalive.com",n:"NOS Alive",c:0,d:"8–10 julio",p:"Algés, Lisboa (PT)",km:470,tag:"Rock · indie",price:"Precio por confirmar",h:["The Strokes","Tame Impala","The xx"],r:["Faith No More","Jungle","The Neighbourhood","sombr","5 Seconds of Summer","Branko"],note:"El gran festival de Lisboa, junto al río. Coincide en fechas con PortAmérica."},
 {id:"kalorama",u:"https://meokalorama.pt",n:"MEO Kalorama",c:3,d:"26–28 agosto",p:"Bela Vista, Lisboa (PT)",km:480,tag:"Alternativo · rock",price:"Preventa con lista de espera",h:["Cartel por anunciar"],r:[],note:"Aún sin nombres. En 2026 trajo a Deftones, Turnstile y Robbie Williams."},
-{id:"stock",u:"https://superbockemstock.pt",n:"Super Bock em Stock",c:1,d:"1–2 octubre",p:"Av. da Liberdade, Lisboa (PT)",km:470,tag:"Indie · nuevas bandas",price:"Precio por confirmar",h:["The Jesus and Mary Chain"],r:[],note:"Conciertos en salas y teatros del centro. Prometen más nombres grandes."}
+{id:"stock",u:"https://superbockemstock.pt",n:"Super Bock em Stock",c:1,d:"1–2 octubre",p:"Av. da Liberdade, Lisboa (PT)",km:470,tag:"Indie · nuevas bandas",price:"Precio por confirmar",h:["The Jesus and Mary Chain"],r:[],note:"Conciertos en salas y teatros del centro. Prometen más nombres grandes."},
+{id:"ouren",u:"https://ourensoundfest.com",n:"Ouren Sound Fest",c:0,d:"21–22 mayo",p:"San Cibrao das Viñas (Ourense)",km:105,tag:"Indie · pop rock español",price:"Precio por confirmar",h:["Vetusta Morla","Xoel López","Sidonie"],r:["Ariel Rot","Marlena","Veintiuno","Fillas de Cassandra","Tu Otra Bonita","9Louro","Modelo","Capros"],note:"El primero de la temporada. Con zona de acampada."},
+{id:"caudal",u:"https://www.lahiguera.net/musicalia/noticias/31778.html",ul:"Más información",n:"Caudal Fest",c:2,d:"17–18 septiembre",p:"Lugo",km:185,tag:"Indie · pop español",price:"Precio por confirmar",h:["Viva Suecia","La Oreja de Van Gogh","Sidonie"],r:["Niña Polaca","Puño Dragón","Gara Durán","Rata"],note:"En los jardines del Pazo de Feiras. El último del verano."},
+{id:"vilar",u:"https://echoboomer.pt/ca-vilar-de-mouros-ainda-sem-datas-2027/",ul:"Más información",n:"Vilar de Mouros",c:3,d:"Agosto (sin fecha)",p:"Caminha (PT)",km:45,tag:"Rock · punk",price:"Sin cartel ni entradas aún",h:["Cartel por anunciar"],r:[],note:"El festival más antiguo de Portugal. Probablemente del 11 al 14 de agosto. En 2026 trajo a Yungblud, Kasabian y Dropkick Murphys."}
 ];
 const L=["Ni de coña","Meh","Vale","Me mola","Vamos ya"];
 const $=i=>document.getElementById(i);
@@ -121,7 +124,7 @@ try{me=JSON.parse(localStorage.getItem("fest27-me"))}catch(e){}
 $("grid").innerHTML=F.map(f=>`<article class="f" id="f-${f.id}">
 <div class="top c${f.c}"><h2>${f.n}</h2><div class="meta"><span>${f.d}</span><span>${f.p}</span><span>~${f.km} km</span></div></div>
 <div class="body"><span class="tag">${f.tag}</span><p class="lu">${f.h.map(a=>`<b>${a}</b>`).join("")}${f.r.length?`<span>${f.r.join(" · ")}</span>`:""}</p>
-<p class="note">${f.note} ${f.price}.</p><a class="web" href="${f.u}" target="_blank" rel="noopener">Web oficial ↗</a></div>
+<p class="note">${f.note} ${f.price}.</p><a class="web" href="${f.u}" target="_blank" rel="noopener">${f.ul||"Web oficial"} ↗</a></div>
 <div class="vote"><p>Tu nota</p><div class="opts">${L.map((l,i)=>`<button type="button" data-f="${f.id}" data-v="${i+1}" aria-label="${i+1}: ${l}">${i+1}<small>${l}</small></button>`).join("")}</div><div class="others" id="o-${f.id}"></div></div>
 </article>`).join("");
 
