@@ -49,6 +49,7 @@ button{font:inherit;cursor:pointer}
 .opts button small{display:block;font-size:11px;font-weight:600;margin-top:3px;color:var(--mute)}
 .opts button.on{background:var(--ink);color:var(--bg)}
 .opts button.on small{color:var(--bg)}
+.opts .wait{grid-column:1/-1;min-height:44px;font-size:15px}
 .opts button:disabled{opacity:.45;cursor:not-allowed}
 .others{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px}
 .others span{border:1px solid var(--line);padding:1px 7px}
@@ -61,6 +62,7 @@ button{font:inherit;cursor:pointer}
 .bar i{display:block;height:100%;background:var(--red)}
 .row:first-child .bar i{background:var(--yel)}
 .row .s{font-weight:800;font-size:20px;text-align:end}
+.row .d b{color:var(--yel);font-weight:800}
 .row .d{grid-column:1/-1;font-size:14px;color:#b3aca1;margin-top:-4px}
 .empty{color:#b3aca1;font-size:17px}
 footer{font-size:14px;color:var(--mute)}
@@ -87,7 +89,7 @@ body.locked main,body.locked #res,body.locked .who,body.locked header p{display:
 
 <section id="res" class="band"><div class="in">
 <h2>Ranking del grupo</h2>
-<p class="sub">Suma de puntos de todos. Debajo, la nota más baja que ha recibido cada festival: si alguien le pone un 1, no es para el grupo.</p>
+<p class="sub">Suma de puntos de todos. Debajo, la nota más baja que ha recibido cada festival (si alguien le pone un 1, no es para el grupo) y cuántos esperan a que se confirmen más artistas.</p>
 <div id="rank"></div>
 </div></section>
 
@@ -125,7 +127,7 @@ $("grid").innerHTML=F.map(f=>`<article class="f" id="f-${f.id}">
 <div class="top c${f.c}"><h2>${f.n}</h2><div class="meta"><span>${f.d}</span><span>${f.p}</span><span>~${f.km} km</span></div></div>
 <div class="body"><span class="tag">${f.tag}</span><p class="lu">${f.h.map(a=>`<b>${a}</b>`).join("")}${f.r.length?`<span>${f.r.join(" · ")}</span>`:""}</p>
 <p class="note">${f.note} ${f.price}.</p><a class="web" href="${f.u}" target="_blank" rel="noopener">${f.ul||"Web oficial"} ↗</a></div>
-<div class="vote"><p>Tu nota</p><div class="opts">${L.map((l,i)=>`<button type="button" data-f="${f.id}" data-v="${i+1}" aria-label="${i+1}: ${l}">${i+1}<small>${l}</small></button>`).join("")}</div><div class="others" id="o-${f.id}"></div></div>
+<div class="vote"><p>Tu nota</p><div class="opts">${L.map((l,i)=>`<button type="button" data-f="${f.id}" data-v="${i+1}" aria-label="${i+1}: ${l}">${i+1}<small>${l}</small></button>`).join("")}<button type="button" class="wait" data-f="${f.id}" data-v="?">Necesito más confirmaciones</button></div><div class="others" id="o-${f.id}"></div></div>
 </article>`).join("");
 
 function draw(){
@@ -133,10 +135,10 @@ const list=Object.entries(votes);
 const mine=me&&votes[me.id]?votes[me.id].s||{}:{};
 document.querySelectorAll(".opts button").forEach(b=>{b.disabled=!me||!KEY;b.classList.toggle("on",mine[b.dataset.f]==b.dataset.v)});
 $("voters").innerHTML=list.map(([id,v])=>`<button type="button" class="chip${me&&me.id===id?" on":""}" data-who="${esc(id)}">${esc(v.name)}</button>`).join("");
-F.forEach(f=>{$("o-"+f.id).innerHTML=list.filter(([,v])=>v.s&&v.s[f.id]).map(([,v])=>`<span>${esc(v.name)}: ${esc(v.s[f.id])}</span>`).join("")});
-const rows=F.map(f=>{const sc=list.map(([,v])=>v.s&&+v.s[f.id]).filter(x=>x>=1&&x<=5);const t=sc.reduce((a,b)=>a+b,0);return{f,t,n:sc.length,min:sc.length?Math.min(...sc):0,avg:sc.length?t/sc.length:0}}).filter(r=>r.n).sort((a,b)=>b.t-a.t||b.min-a.min);
+F.forEach(f=>{$("o-"+f.id).innerHTML=list.filter(([,v])=>v.s&&v.s[f.id]).map(([,v])=>`<span>${esc(v.name)}: ${v.s[f.id]==="?"?"espera cartel":esc(v.s[f.id])}</span>`).join("")});
+const rows=F.map(f=>{const sc=list.map(([,v])=>v.s&&+v.s[f.id]).filter(x=>x>=1&&x<=5);const t=sc.reduce((a,b)=>a+b,0);const w=list.filter(([,v])=>v.s&&v.s[f.id]==="?").length;return{f,t,w,n:sc.length,min:sc.length?Math.min(...sc):0,avg:sc.length?t/sc.length:0}}).filter(r=>r.n||r.w).sort((a,b)=>b.t-a.t||b.min-a.min);
 const people=Math.max(1,list.length);
-$("rank").innerHTML=rows.length?rows.map(r=>`<div class="row"><div class="n">${r.f.n}</div><div class="bar"><i style="width:${Math.round(r.t/(people*5)*100)}%"></i></div><div class="s">${r.t} pts</div><div class="d">${r.n} ${r.n==1?"voto":"votos"} · media ${r.avg.toFixed(1).replace(".",",")} · nota más baja ${r.min}${r.min==1?" (alguien no quiere ir)":""}</div></div>`).join(""):`<p class="empty">Aún no ha votado nadie. Escribe tu nombre arriba y puntúa los festivales.</p>`;
+$("rank").innerHTML=rows.length?rows.map(r=>`<div class="row"><div class="n">${r.f.n}</div><div class="bar"><i style="width:${Math.round(r.t/(people*5)*100)}%"></i></div><div class="s">${r.t} pts</div><div class="d">${r.n?`${r.n} ${r.n==1?"voto":"votos"} · media ${r.avg.toFixed(1).replace(".",",")} · nota más baja ${r.min}${r.min==1?" (alguien no quiere ir)":""}`:"Sin notas todavía"}${r.w?` · <b>${r.w} ${r.w==1?"espera":"esperan"} más confirmaciones</b>`:""}</div></div>`).join(""):`<p class="empty">Aún no ha votado nadie. Escribe tu nombre arriba y puntúa los festivales.</p>`;
 $("status").textContent=!KEY?"Página privada. Abre el enlace que os pasaron en el grupo.":bad?"El enlace no es válido: pide el enlace correcto al grupo.":!me?"Escribe tu nombre para empezar a votar.":`Votando como ${me.name}.`+(live?"":" Sin conexión con el servidor: tus votos solo se ven en este navegador.");
 }
 
@@ -145,7 +147,7 @@ $("whoForm").addEventListener("submit",e=>{e.preventDefault();if(!KEY)return;con
 $("voters").addEventListener("click",e=>{const b=e.target.closest("[data-who]");if(b&&votes[b.dataset.who])setMe(votes[b.dataset.who].name,b.dataset.who)});
 $("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b||!me)return;
 const cur=votes[me.id]||{name:me.name,s:{}};const s={...(cur.s||{})};
-s[b.dataset.f]=s[b.dataset.f]==b.dataset.v?0:+b.dataset.v;
+s[b.dataset.f]=s[b.dataset.f]==b.dataset.v?0:b.dataset.v==="?"?"?":+b.dataset.v;
 votes[me.id]={name:me.name,s};draw();
 clearTimeout(timer);timer=setTimeout(save,400)});
 // Supabase: URL del proyecto y clave pública (anon / publishable). Nunca la service_role.
