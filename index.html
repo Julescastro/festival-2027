@@ -111,7 +111,8 @@ const L=["Ni de coña","Meh","Vale","Me mola","Vamos ya"];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const slug=s=>s.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"x";
-let me=null,votes={},db=null,live=false,timer=null;
+let me=null,votes={},db=null,live=false,timer=null,bad=false;
+let KEY="";{const m=location.hash.match(/k=([\w-]+)/);if(m){KEY=m[1];try{localStorage.setItem("fest27-k",KEY)}catch(e){}}else{try{KEY=localStorage.getItem("fest27-k")||""}catch(e){}}}
 try{me=JSON.parse(localStorage.getItem("fest27-me"))}catch(e){}
 
 $("grid").innerHTML=F.map(f=>`<article class="f" id="f-${f.id}">
@@ -124,17 +125,17 @@ $("grid").innerHTML=F.map(f=>`<article class="f" id="f-${f.id}">
 function draw(){
 const list=Object.entries(votes);
 const mine=me&&votes[me.id]?votes[me.id].s||{}:{};
-document.querySelectorAll(".opts button").forEach(b=>{b.disabled=!me;b.classList.toggle("on",mine[b.dataset.f]==b.dataset.v)});
+document.querySelectorAll(".opts button").forEach(b=>{b.disabled=!me||!KEY;b.classList.toggle("on",mine[b.dataset.f]==b.dataset.v)});
 $("voters").innerHTML=list.map(([id,v])=>`<button type="button" class="chip${me&&me.id===id?" on":""}" data-who="${esc(id)}">${esc(v.name)}</button>`).join("");
 F.forEach(f=>{$("o-"+f.id).innerHTML=list.filter(([,v])=>v.s&&v.s[f.id]).map(([,v])=>`<span>${esc(v.name)}: ${esc(v.s[f.id])}</span>`).join("")});
 const rows=F.map(f=>{const sc=list.map(([,v])=>v.s&&+v.s[f.id]).filter(x=>x>=1&&x<=5);const t=sc.reduce((a,b)=>a+b,0);return{f,t,n:sc.length,min:sc.length?Math.min(...sc):0,avg:sc.length?t/sc.length:0}}).filter(r=>r.n).sort((a,b)=>b.t-a.t||b.min-a.min);
 const people=Math.max(1,list.length);
 $("rank").innerHTML=rows.length?rows.map(r=>`<div class="row"><div class="n">${r.f.n}</div><div class="bar"><i style="width:${Math.round(r.t/(people*5)*100)}%"></i></div><div class="s">${r.t} pts</div><div class="d">${r.n} ${r.n==1?"voto":"votos"} · media ${r.avg.toFixed(1).replace(".",",")} · nota más baja ${r.min}${r.min==1?" (alguien no quiere ir)":""}</div></div>`).join(""):`<p class="empty">Aún no ha votado nadie. Escribe tu nombre arriba y puntúa los festivales.</p>`;
-$("status").textContent=!me?"Escribe tu nombre para empezar a votar.":`Votando como ${me.name}.`+(live?"":" Sin conexión con el servidor: tus votos solo se ven en este navegador.");
+$("status").textContent=!KEY?"Página privada: abre el enlace con clave que os pasaron en el grupo para ver y poner votos.":bad?"El enlace no es válido: pide el enlace correcto al grupo.":!me?"Escribe tu nombre para empezar a votar.":`Votando como ${me.name}.`+(live?"":" Sin conexión con el servidor: tus votos solo se ven en este navegador.");
 }
 
 function setMe(name,id){me={name,id:id||slug(name)};try{localStorage.setItem("fest27-me",JSON.stringify(me))}catch(e){}draw()}
-$("whoForm").addEventListener("submit",e=>{e.preventDefault();const n=$("nm").value.trim();if(!n)return;const id=slug(n);setMe(votes[id]?votes[id].name:n,id);$("nm").value=""});
+$("whoForm").addEventListener("submit",e=>{e.preventDefault();if(!KEY)return;const n=$("nm").value.trim();if(!n)return;const id=slug(n);setMe(votes[id]?votes[id].name:n,id);$("nm").value=""});
 $("voters").addEventListener("click",e=>{const b=e.target.closest("[data-who]");if(b&&votes[b.dataset.who])setMe(votes[b.dataset.who].name,b.dataset.who)});
 $("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b||!me)return;
 const cur=votes[me.id]||{name:me.name,s:{}};const s={...(cur.s||{})};
@@ -142,16 +143,16 @@ s[b.dataset.f]=s[b.dataset.f]==b.dataset.v?0:+b.dataset.v;
 votes[me.id]={name:me.name,s};draw();
 clearTimeout(timer);timer=setTimeout(save,400)});
 // Supabase: URL del proyecto y clave pública (anon / publishable). Nunca la service_role.
-const SB_URL="PON_AQUI_LA_URL";
-const SB_KEY="PON_AQUI_LA_CLAVE_PUBLICA";
+const SB_URL="https://oyqzvlyfurvbkuwcxzme.supabase.co";
+const SB_KEY="sb_publishable_7lv5KICbbAAtfIQm2hH9Hw_Y0v42ceh";
 const ok=/^https:\/\//.test(SB_URL);
-const H={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
+const H={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json","x-festival-token":KEY};
 let pending=false;
-async function save(){timer=null;if(!ok||!me)return;pending=true;
-try{const r=await fetch(SB_URL+"/rest/v1/votes",{method:"POST",headers:{...H,Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:me.id,name:me.name,s:votes[me.id].s,at:new Date().toISOString()})});if(!r.ok)throw r.status}
+async function save(){timer=null;if(!ok||!me||!KEY)return;pending=true;
+try{const r=await fetch(SB_URL+"/rest/v1/votes",{method:"POST",headers:{...H,Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:me.id,name:me.name,s:votes[me.id].s,at:new Date().toISOString()})});if(r.status==401||r.status==403){bad=true;draw();return}if(!r.ok)throw r.status}
 catch(e){$("status").textContent="No se pudo guardar tu voto. Prueba otra vez en un momento."}
 finally{pending=false}}
-async function load(){if(!ok)return;
+async function load(){if(!ok||!KEY)return;
 try{const r=await fetch(SB_URL+"/rest/v1/votes?select=id,name,s",{headers:H});if(!r.ok)throw r.status;const rows=await r.json();
 const nv={};rows.forEach(v=>{if(v&&v.id&&v.name)nv[String(v.id)]={name:String(v.name),s:v.s&&typeof v.s=="object"?v.s:{}}});
 if(me&&votes[me.id]&&(pending||timer))nv[me.id]=votes[me.id];
