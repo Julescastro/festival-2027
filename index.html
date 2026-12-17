@@ -78,7 +78,7 @@ body.locked main,body.locked #res,body.locked .who,body.locked header p{display:
 <body>
 <header class="band"><div class="in">
 <h1>¿A qué festival vamos en 2027?</h1>
-<p>Doce festivales de rock, indie, punk y alternativo: Galicia, el norte de Portugal y Lisboa. Cada uno puntúa del 1 al 5 y abajo sale el que mejor nos encaja a todos.</p>
+<p>Dieciséis festivales de rock, indie, punk y alternativo: Galicia, el norte de Portugal y Lisboa. Cada uno puntúa del 1 al 5 y abajo sale el que mejor nos encaja a todos.</p>
 <form class="who" id="whoForm">
 <label for="nm">Tu nombre</label>
 <input id="nm" name="nm" autocomplete="off" maxlength="24" placeholder="Escribe tu nombre">
@@ -97,7 +97,7 @@ body.locked main,body.locked #res,body.locked .who,body.locked header p{display:
 </div></section>
 
 <footer class="band"><div class="in">
-Carteles a 17 de diciembre de 2026: todos siguen anunciando nombres. Distancias aproximadas por carretera desde Vigo. Precios de abono completo; con "~" es el precio de la edición anterior. Asistencia media por día según el último balance publicado. Fuentes: La Ganzúa, Echoboomer, Time Out Porto, Sábado, esRadio, DOD Magazine, RouteNote, RFM, La Higuera.
+Carteles a 17 de diciembre de 2026: todos siguen anunciando nombres. Distancias aproximadas por carretera desde Vigo. Precios de abono completo; con "~" es el precio de la edición anterior. Asistencia media por día según el último balance publicado. Fuentes: La Ganzúa, Echoboomer, Time Out Porto, Sábado, esRadio, DOD Magazine, RouteNote, RFM, La Higuera, Vinetur, Xunta de Galicia.
 </div></footer>
 
 <script>
@@ -114,7 +114,11 @@ const F=[
 {id:"stock",u:"https://superbockemstock.pt",n:"Super Bock em Stock",c:1,d:"1–2 octubre",p:"Av. da Liberdade, Lisboa (PT)",km:470,tag:"Indie · nuevas bandas",cap:"Salas pequeñas",cn:"conciertos en salas y teatros; sin cifras",eur:"¿?",pn:"precio sin anunciar",h:["The Jesus and Mary Chain"],r:[],note:"Conciertos en salas y teatros del centro. Prometen más nombres grandes."},
 {id:"ouren",u:"https://ourensoundfest.com",n:"Ouren Sound Fest",c:0,d:"21–22 mayo",p:"San Cibrao das Viñas (Ourense)",km:105,tag:"Indie · pop rock español",cap:"Sin datos",cn:"el festival no publica cifras",eur:"¿?",pn:"precio sin anunciar",h:["Vetusta Morla","Xoel López","Sidonie"],r:["Ariel Rot","Marlena","Veintiuno","Fillas de Cassandra","Tu Otra Bonita","9Louro","Modelo","Capros"],note:"El primero de la temporada. Con zona de acampada."},
 {id:"caudal",u:"https://www.lahiguera.net/musicalia/noticias/31778.html",ul:"Más información",n:"Caudal Fest",c:2,d:"17–18 septiembre",p:"Lugo",km:185,tag:"Indie · pop español",cap:"~20.000/día",cn:"40.000 en 2 días (2025)",eur:"~70–80 €",pn:"precio de 2026, aún sin el de 2027",h:["Viva Suecia","La Oreja de Van Gogh","Sidonie"],r:["Niña Polaca","Puño Dragón","Gara Durán","Rata"],note:"En los jardines del Pazo de Feiras. El último del verano."},
-{id:"vilar",u:"https://echoboomer.pt/ca-vilar-de-mouros-ainda-sem-datas-2027/",ul:"Más información",n:"Vilar de Mouros",c:3,d:"Agosto (sin fecha)",p:"Caminha (PT)",km:45,tag:"Rock · punk",cap:"~12.000/día",cn:"unas 50.000 por edición (2024–2025)",eur:"~160 €",pn:"5 días; precio de 2026, aún sin el de 2027",h:["Cartel por anunciar"],r:[],note:"El festival más antiguo de Portugal. Probablemente del 11 al 14 de agosto. En 2026 trajo a Yungblud, Kasabian y Dropkick Murphys."}
+{id:"vilar",u:"https://echoboomer.pt/ca-vilar-de-mouros-ainda-sem-datas-2027/",ul:"Más información",n:"Vilar de Mouros",c:3,d:"Agosto (sin fecha)",p:"Caminha (PT)",km:45,tag:"Rock · punk",cap:"~12.000/día",cn:"unas 50.000 por edición (2024–2025)",eur:"~160 €",pn:"5 días; precio de 2026, aún sin el de 2027",h:["Cartel por anunciar"],r:[],note:"El festival más antiguo de Portugal. Probablemente del 11 al 14 de agosto. En 2026 trajo a Yungblud, Kasabian y Dropkick Murphys."},
+{id:"noroeste",u:"https://www.vinetur.com/20260811105480/el-noroeste-cierra-su-xxxix-edicion-con-125000-asistentes-en-5-dias.html",ul:"Más información",n:"Noroeste Estrella Galicia",c:1,d:"Principios de agosto",p:"A Coruña",km:160,tag:"Indie · rock · mestizaje",cap:"~25.000/día",cn:"125.000 en 5 días (2026)",eur:"Casi gratis",pn:"la mayoría de conciertos son gratis",h:["Cartel por anunciar"],r:[],note:"Cumple 40 ediciones en 2027. En 2026 trajo a Echo & The Bunnymen, Bomba Estéreo y Frankie and the Witch Fingers."},
+{id:"morrina",u:"https://www.laganzua.net/noticias/32995-el-morrina-festival-2027-de-a-coruna-anuncia-a-rels-b-eladio-carrion-y-melendi-como-cabezas-de-cartel",ul:"Más información",n:"Morriña Fest",c:0,d:"24 julio",p:"Puerto de A Coruña",km:160,tag:"Urbano · pop",cap:"~30.000",cn:"más de 30.000 en total (2025)",eur:"¿?",pn:"precio sin confirmar (un solo día)",h:["Melendi","Rels B","Eladio Carrión"],r:["Barry B","D.Valentino"],note:"En 2027 se queda en una sola jornada. Poco rock: más urbano y pop."},
+{id:"recorda",u:"https://recordafest.es",n:"Recorda Fest",c:3,d:"3–4 septiembre",p:"Muelle de Batería, A Coruña",km:160,tag:"Pop español · revival",cap:"Sin datos",cn:"el festival no publica cifras",eur:"¿?",pn:"precio sin anunciar",h:["Cartel por anunciar"],r:[],note:"Fechas aún por confirmar. En 2026 trajo a Taburete, Juan Magan y Beret."},
+{id:"sounds",u:"https://www.xunta.gal/notas-de-prensa/-/nova/024938/belen-campo-destaca-impacto-cultural-turistico-economico-coruna-sounds-como-uno",ul:"Más información",n:"Coruña Sounds",c:2,d:"Todo el año",p:"A Coruña",km:160,tag:"Ciclo de conciertos",cap:"Según concierto",cn:"cada concierto va por separado",eur:"Por concierto",pn:"no hay abono: entrada para cada uno",h:["Programación por anunciar"],r:[],note:"No es un festival de varios días, sino conciertos sueltos durante el año. En 2026 trajo a Megadeth y Alejandro Sanz."}
 ];
 const L=["Ni de coña","Meh","Vale","Me mola","Vamos ya"];
 const $=i=>document.getElementById(i);
