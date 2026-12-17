@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festival 2027</title>
+<meta name="claude:search" content="Página para votar entre amigos a qué festival de música ir en 2027. Cada persona puntúa del 1 al 5 los festivales de rock, indie y alternativo con su cartel, fechas y distancia, y el ranking se actualiza con los votos de todos. Estilo cartel de concierto serigrafiado en rojo, azul y negro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#151311);--card:light-dark(#fffdf8,#201d1a);--ink:light-dark(#141210,#f3efe6);--mute:light-dark(#5c564d,#b3aca1);--red:#e8261c;--blue:#2340ff;--yel:#ffd400;--line:light-dark(#141210,#3a352f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+header{background:var(--red);color:#fff}
+header h1{font-size:clamp(44px,9vw,104px);text-transform:uppercase}
+header p{margin:10px 0 0;max-width:62ch;font-size:17px}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.who label{font-weight:800}
+.who input{font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border:3px solid #141210;background:#fff;color:#141210;width:min(220px,100%)}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:8px 18px;border:3px solid #141210;background:#141210;color:#fff;font-weight:800}
+.chip{min-height:44px;padding:6px 14px;border:3px solid #fff;background:transparent;color:#fff;font-weight:600}
+.chip.on{background:#fff;color:var(--red)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#status{margin-top:12px;font-size:14px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.f{background:var(--card);border:3px solid var(--line);display:flex;flex-direction:column}
+.top{padding:18px 18px 16px;color:#fff}
+.top h2{font-size:clamp(32px,4vw,44px);text-transform:uppercase}
+.top .meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-weight:600;font-size:15px}
+.c0{background:var(--red)}.c1{background:var(--blue)}.c2{background:#141210}.c3{background:var(--yel);color:#141210}
+.body{padding:16px 18px;flex:1}
+.tag{display:inline-block;font-size:13px;font-weight:800;border:2px solid currentColor;padding:1px 8px;margin-bottom:10px}
+.lu{margin:0;line-height:1.2}
+.lu b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase}
+.lu span{color:var(--mute);font-weight:600}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.web{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:6px 14px;border:2px solid var(--line);color:var(--ink);font-weight:800;text-decoration:none}
+.web:hover{background:var(--ink);color:var(--bg)}
+.vote{border-top:3px solid var(--line);padding:14px 18px 16px}
+.vote p{margin:0 0 8px;font-size:14px;font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.opts button{min-height:48px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:18px;line-height:1;padding:4px 2px}
+.opts button small{display:block;font-size:11px;font-weight:600;margin-top:3px;color:var(--mute)}
+.opts button.on{background:var(--ink);color:var(--bg)}
+.opts button.on small{color:var(--bg)}
+.opts button:disabled{opacity:.45;cursor:not-allowed}
+.others{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px}
+.others span{border:1px solid var(--line);padding:1px 7px}
+#res{background:#141210;color:#f3efe6}
+#res h2{font-size:clamp(34px,5vw,52px);text-transform:uppercase}
+#res .sub{color:#b3aca1;margin:6px 0 22px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #3a352f}
+.row .n{font-family:Anton,Impact,sans-serif;font-size:22px;text-transform:uppercase}
+.bar{height:22px;background:#2a2622}
+.bar i{display:block;height:100%;background:var(--red)}
+.row:first-child .bar i{background:var(--yel)}
+.row .s{font-weight:800;font-size:20px;text-align:end}
+.row .d{grid-column:1/-1;font-size:14px;color:#b3aca1;margin-top:-4px}
+.empty{color:#b3aca1;font-size:17px}
+footer{font-size:14px;color:var(--mute)}
+footer a{color:inherit}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.row .bar{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>¿A qué festival vamos en 2027?</h1>
+<p>Nueve festivales de rock, indie, punk y alternativo: Galicia, el norte de Portugal y Lisboa. Cada uno puntúa del 1 al 5 y abajo sale el que mejor nos encaja a todos.</p>
+<form class="who" id="whoForm">
+<label for="nm">Tu nombre</label>
+<input id="nm" name="nm" autocomplete="off" maxlength="24" placeholder="Escribe tu nombre">
+<button class="btn" type="submit">Soy yo</button>
+<span id="voters"></span>
+</form>
+<div id="status">Conectando…</div>
+</div></header>
+
+<main class="band"><div class="in grid" id="grid"></div></main>
+
+<section id="res" class="band"><div class="in">
+<h2>Ranking del grupo</h2>
+<p class="sub">Suma de puntos de todos. Debajo, la nota más baja que ha recibido cada festival: si alguien le pone un 1, no es para el grupo.</p>
+<div id="rank"></div>
+</div></section>
+
+<footer class="band"><div class="in">
+Carteles a 17 de diciembre de 2026: todos siguen anunciando nombres. Distancias aproximadas por carretera desde Vigo. Fuentes: La Ganzúa, Echoboomer, Time Out Porto, Sábado, esRadio, DOD Magazine, RouteNote, RFM.
+</div></footer>
+
+<script>
+{
+const F=[
+{id:"coura",u:"https://www.vodafoneparedesdecoura.com",n:"Paredes de Coura",c:1,d:"18–21 agosto",p:"Paredes de Coura (PT)",km:85,tag:"Indie · alternativo",price:"Abono 140 €",h:["Foals","Hot Chip","Yung Lean"],r:["Fat Dog","Gilla Band","Man/Woman/Chainsaw","femtanyl","The Womack Sisters","Sensible Soccers","Angine de Poitrine"],note:"Acampada junto al río. El clásico indie del norte de Portugal."},
+{id:"primavera",u:"https://www.primaverasound.com",n:"Primavera Sound Porto",c:0,d:"10–13 junio",p:"Oporto (PT)",km:150,tag:"Indie · rock · electrónica",price:"Precio por confirmar",h:["Fontaines D.C.","The Chemical Brothers","Phoebe Bridgers"],r:["Wilco","Hayley Williams","FKA twigs","Lola Young","Metronomy","Doechii","Kim Petras"],note:"55 artistas anunciados. Parque da Cidade, junto al mar."},
+{id:"atlantic",u:"https://www.atlanticfest.com",n:"Atlantic Fest",c:2,d:"16–18 julio",p:"Vilagarcía de Arousa",km:55,tag:"Indie · post-punk",price:"Early bird ya a la venta",h:["Interpol"],r:[],note:"Solo un nombre de momento. En 2026 trajo a Franz Ferdinand, Shame y Carolina Durante."},
+{id:"portamerica",u:"https://portamerica.es",n:"PortAmérica",c:3,d:"8–10 julio",p:"Caldas de Reis",km:55,tag:"Indie español",price:"Abono 78 €",h:["Vetusta Morla","Viva Suecia","Siloé"],r:["Rusowsky","Tanxugueiras","Igloo","Rata","Sarria","Mala Gestión","Barry B"],note:"15.º aniversario. Música y gastronomía, el más cercano y barato."},
+{id:"resu",u:"https://www.resurrectionfest.es",n:"Resurrection Fest",c:2,d:"30 jun – 3 jul",p:"Viveiro (Lugo)",km:250,tag:"Metal · punk · hardcore",price:"Abonos a la venta",h:["Mötley Crüe","Evanescence","Parkway Drive"],r:["Lorna Shore","Helloween","Enter Shikari","Cradle of Filth","Fever 333","Leprous"],note:"72 bandas anunciadas. El más duro de todos."},
+{id:"camino",u:"https://www.osondocamino.es",n:"O Son do Camiño",c:1,d:"17–19 junio",p:"Santiago",km:90,tag:"Mezcla: rock, pop y urbano",price:"Precio por confirmar",h:["Queens of the Stone Age","Robbie Williams","Siloé"],r:["Pignoise","Sanguijuelas del Guadiana","Walls","The Rapants","Morat","Nicky Jam","Becky G"],note:"Anunciado hoy. Mucho pop y urbano junto al rock."},
+{id:"alive",u:"https://nosalive.com",n:"NOS Alive",c:0,d:"8–10 julio",p:"Algés, Lisboa (PT)",km:470,tag:"Rock · indie",price:"Precio por confirmar",h:["The Strokes","Tame Impala","The xx"],r:["Faith No More","Jungle","The Neighbourhood","sombr","5 Seconds of Summer","Branko"],note:"El gran festival de Lisboa, junto al río. Coincide en fechas con PortAmérica."},
+{id:"kalorama",u:"https://meokalorama.pt",n:"MEO Kalorama",c:3,d:"26–28 agosto",p:"Bela Vista, Lisboa (PT)",km:480,tag:"Alternativo · rock",price:"Preventa con lista de espera",h:["Cartel por anunciar"],r:[],note:"Aún sin nombres. En 2026 trajo a Deftones, Turnstile y Robbie Williams."},
+{id:"stock",u:"https://superbockemstock.pt",n:"Super Bock em Stock",c:1,d:"1–2 octubre",p:"Av. da Liberdade, Lisboa (PT)",km:470,tag:"Indie · nuevas bandas",price:"Precio por confirmar",h:["The Jesus and Mary Chain"],r:[],note:"Conciertos en salas y teatros del centro. Prometen más nombres grandes."}
+];
+const L=["Ni de coña","Meh","Vale","Me mola","Vamos ya"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const slug=s=>s.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"x";
+let me=null,votes={},db=null,live=false,timer=null;
+try{me=JSON.parse(localStorage.getItem("fest27-me"))}catch(e){}
+
+$("grid").innerHTML=F.map(f=>`<article class="f" id="f-${f.id}">
+<div class="top c${f.c}"><h2>${f.n}</h2><div class="meta"><span>${f.d}</span><span>${f.p}</span><span>~${f.km} km</span></div></div>
+<div class="body"><span class="tag">${f.tag}</span><p class="lu">${f.h.map(a=>`<b>${a}</b>`).join("")}${f.r.length?`<span>${f.r.join(" · ")}</span>`:""}</p>
+<p class="note">${f.note} ${f.price}.</p><a class="web" href="${f.u}" target="_blank" rel="noopener">Web oficial ↗</a></div>
+<div class="vote"><p>Tu nota</p><div class="opts">${L.map((l,i)=>`<button type="button" data-f="${f.id}" data-v="${i+1}" aria-label="${i+1}: ${l}">${i+1}<small>${l}</small></button>`).join("")}</div><div class="others" id="o-${f.id}"></div></div>
+</article>`).join("");
+
+function draw(){
+const list=Object.entries(votes);
+const mine=me&&votes[me.id]?votes[me.id].s||{}:{};
+document.querySelectorAll(".opts button").forEach(b=>{b.disabled=!me;b.classList.toggle("on",mine[b.dataset.f]==b.dataset.v)});
+$("voters").innerHTML=list.map(([id,v])=>`<button type="button" class="chip${me&&me.id===id?" on":""}" data-who="${esc(id)}">${esc(v.name)}</button>`).join("");
+F.forEach(f=>{$("o-"+f.id).innerHTML=list.filter(([,v])=>v.s&&v.s[f.id]).map(([,v])=>`<span>${esc(v.name)}: ${esc(v.s[f.id])}</span>`).join("")});
+const rows=F.map(f=>{const sc=list.map(([,v])=>v.s&&+v.s[f.id]).filter(x=>x>=1&&x<=5);const t=sc.reduce((a,b)=>a+b,0);return{f,t,n:sc.length,min:sc.length?Math.min(...sc):0,avg:sc.length?t/sc.length:0}}).filter(r=>r.n).sort((a,b)=>b.t-a.t||b.min-a.min);
+const people=Math.max(1,list.length);
+$("rank").innerHTML=rows.length?rows.map(r=>`<div class="row"><div class="n">${r.f.n}</div><div class="bar"><i style="width:${Math.round(r.t/(people*5)*100)}%"></i></div><div class="s">${r.t} pts</div><div class="d">${r.n} ${r.n==1?"voto":"votos"} · media ${r.avg.toFixed(1).replace(".",",")} · nota más baja ${r.min}${r.min==1?" (alguien no quiere ir)":""}</div></div>`).join(""):`<p class="empty">Aún no ha votado nadie. Escribe tu nombre arriba y puntúa los festivales.</p>`;
+$("status").textContent=!me?"Escribe tu nombre para empezar a votar.":`Votando como ${me.name}.`+(live?"":" Sin conexión con el servidor: tus votos solo se ven en este navegador.");
+}
+
+function setMe(name,id){me={name,id:id||slug(name)};try{localStorage.setItem("fest27-me",JSON.stringify(me))}catch(e){}draw()}
+$("whoForm").addEventListener("submit",e=>{e.preventDefault();const n=$("nm").value.trim();if(!n)return;const id=slug(n);setMe(votes[id]?votes[id].name:n,id);$("nm").value=""});
+$("voters").addEventListener("click",e=>{const b=e.target.closest("[data-who]");if(b&&votes[b.dataset.who])setMe(votes[b.dataset.who].name,b.dataset.who)});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b||!me)return;
+const cur=votes[me.id]||{name:me.name,s:{}};const s={...(cur.s||{})};
+s[b.dataset.f]=s[b.dataset.f]==b.dataset.v?0:+b.dataset.v;
+votes[me.id]={name:me.name,s};draw();
+clearTimeout(timer);timer=setTimeout(save,400)});
+// Supabase: URL del proyecto y clave pública (anon / publishable). Nunca la service_role.
+const SB_URL="PON_AQUI_LA_URL";
+const SB_KEY="PON_AQUI_LA_CLAVE_PUBLICA";
+const ok=/^https:\/\//.test(SB_URL);
+const H={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
+let pending=false;
+async function save(){timer=null;if(!ok||!me)return;pending=true;
+try{const r=await fetch(SB_URL+"/rest/v1/votes",{method:"POST",headers:{...H,Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:me.id,name:me.name,s:votes[me.id].s,at:new Date().toISOString()})});if(!r.ok)throw r.status}
+catch(e){$("status").textContent="No se pudo guardar tu voto. Prueba otra vez en un momento."}
+finally{pending=false}}
+async function load(){if(!ok)return;
+try{const r=await fetch(SB_URL+"/rest/v1/votes?select=id,name,s",{headers:H});if(!r.ok)throw r.status;const rows=await r.json();
+const nv={};rows.forEach(v=>{if(v&&v.id&&v.name)nv[String(v.id)]={name:String(v.name),s:v.s&&typeof v.s=="object"?v.s:{}}});
+if(me&&votes[me.id]&&(pending||timer))nv[me.id]=votes[me.id];
+live=true;votes=nv}catch(e){live=false}
+draw()}
+
+draw();
+load();
+setInterval(()=>{if(!document.hidden)load()},8000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
